@@ -1,0 +1,3 @@
+client_id = 3k4nj6bskbg5t7t67rgr8638oa
+Client secret id= 1v98qp8eeeui6bci1gu3pk6o4r1oj1nv4s505dnsovtjiq4a2ln9
+pool id = ap-southeast-2_VyrHYHhUe

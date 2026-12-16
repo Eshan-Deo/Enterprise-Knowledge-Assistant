@@ -1,0 +1,49 @@
+Aim : create a enterprise knowledge chatbot and deploy on aws and use different services of it 
+
+step-1 : Create Virtual Environment
+
+uv venv
+
+step-2 : Activate the virtual environment
+
+.venv\Scripts\activate
+
+Step-3 : We will install requirements.txt file for creation of our chatbot .
+
+streamlit --> UI 
+python-dotenv --> to store secret credentials 
+google-genai --> client SDK
+
+Step-4 : install all dependencies using this command 
+
+uv add -r requirement.txt
+
+step-5 : create .env to store secret credentials like api key
+
+step-6 : create app.py to create the application and building its logic 
+
+streamlit run src/enterprise_knowledge_assistant/app.py
+or
+uv run streamlit run src/enterprise_knowledge_assistant/app.py
+
+GITHUB:
+echo "# Enterprise-Knowledge-Assistant-" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Eshan-Deo/Enterprise-Knowledge-Assistant-.git
+git push -u origin main
+
+
+step-7 : Connecting the app.py to the aws so that the companys employee can only access the knowledge assistant as it is connected with the internal data of the company .
+
+step-8 : Creating s3 bucket in aws and storing all the companys data 
+
+step-9 : Adding the data into s3 by downloading and uploading it or fetching live from a website to the s3 bucket 
+
+
+
+
+
+

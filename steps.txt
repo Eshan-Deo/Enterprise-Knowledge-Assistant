@@ -1,49 +1,283 @@
-Aim : create a enterprise knowledge chatbot and deploy on aws and use different services of it 
+Aim : Create an Enterprise Knowledge Assistant using Streamlit, Google Gemini, AWS Cognito, Amazon S3 and RAG Architecture.
 
 step-1 : Create Virtual Environment
 
 uv venv
 
-step-2 : Activate the virtual environment
+step-2 : Activate Virtual Environment
 
 .venv\Scripts\activate
 
-Step-3 : We will install requirements.txt file for creation of our chatbot .
+step-3 : Install Required Dependencies
 
-streamlit --> UI 
-python-dotenv --> to store secret credentials 
-google-genai --> client SDK
+streamlit --> UI Development
+python-dotenv --> Store Secret Credentials
+google-genai --> Gemini Client SDK
+boto3 --> AWS Integration
+langchain --> RAG Framework
+faiss-cpu --> Vector Database
+sentence-transformers --> Generate Embeddings
+pypdf --> Read PDF Files
 
-Step-4 : install all dependencies using this command 
+step-4 : Install All Dependencies
 
-uv add -r requirement.txt
+uv add -r requirements.txt
 
-step-5 : create .env to store secret credentials like api key
-
-step-6 : create app.py to create the application and building its logic 
-
-streamlit run src/enterprise_knowledge_assistant/app.py
 or
-uv run streamlit run src/enterprise_knowledge_assistant/app.py
+
+pip install -r requirements.txt
+
+step-5 : Create .env File To Store Secret Credentials
+
+Store:
+- Gemini API Key
+- AWS Access Key
+- AWS Secret Key
+- AWS Region
+
+step-6 : Create app.py To Build The Enterprise Knowledge Assistant
+
+Features:
+- User Chat Interface using Streamlit
+- Gemini Integration
+- Question Answering
+- RAG Retrieval Logic
+- AWS Integration
+
+Run the Application
+
+streamlit run app.py
+
+or
+
+uv run streamlit run app.py
 
 GITHUB:
-echo "# Enterprise-Knowledge-Assistant-" >> README.md
+
+echo "# Enterprise-Knowledge-Assistant" >> README.md
+
 git init
-git add README.md
+
+git add .
+
 git commit -m "first commit"
+
 git branch -M main
+
 git remote add origin https://github.com/Eshan-Deo/Enterprise-Knowledge-Assistant-.git
+
 git push -u origin main
 
+step-7 : Create AWS Cognito Authentication
 
-step-7 : Connecting the app.py to the aws so that the companys employee can only access the knowledge assistant as it is connected with the internal data of the company .
+Purpose:
+- Only company employees can access the chatbot
+- Secure login and signup
+- Employee authentication and authorization
 
-step-8 : Creating s3 bucket in aws and storing all the companys data 
+Create:
+- Cognito User Pool
+- App Client
+- Employee Accounts
 
-step-9 : Adding the data into s3 by downloading and uploading it or fetching live from a website to the s3 bucket 
+Flow:
 
+Employee
+↓
+AWS Cognito Login
+↓
+Authentication Successful
+↓
+Access Enterprise Knowledge Assistant
 
+step-8 : Connect Streamlit Application With AWS Cognito
 
+After login:
+- Verify user identity
+- Generate authentication token
+- Allow access only to authenticated employees
 
+step-9 : Create Amazon S3 Bucket
 
+Purpose:
+- Store all company documents
+- Secure enterprise knowledge storage
 
+Examples:
+- HR Policy
+- Leave Policy
+- Training Manuals
+- SOP Documents
+- Internal Knowledge Base
+- PDF Files
+- DOCX Files
+
+step-10 : Upload Enterprise Data To S3
+
+Data can be added by:
+
+Method-1:
+Download files manually and upload to S3
+
+Method-2:
+Upload files directly from local machine
+
+Method-3:
+Fetch data from company website and store in S3 automatically
+
+step-11 : Load Documents From S3
+
+Process:
+
+S3 Bucket
+↓
+Read Documents
+↓
+Extract Text
+↓
+Prepare Knowledge Base
+
+step-12 : Create RAG Pipeline
+
+Process:
+
+Documents
+↓
+Chunking
+↓
+Embeddings
+↓
+Vector Database (FAISS)
+↓
+Retrieval Layer
+↓
+Gemini Model
+↓
+Final Response
+
+step-13 : Store Embeddings In Vector Database
+
+Purpose:
+- Fast search
+- Semantic retrieval
+- Relevant document fetching
+
+Tools:
+- FAISS
+- Sentence Transformers
+
+step-14 : Implement Smart Query Routing
+
+If Question is Company Related:
+
+Question
+↓
+Search Vector Database
+↓
+Retrieve Relevant Chunks
+↓
+Send Context To Gemini
+↓
+Generate Accurate Answer
+
+If Question is General:
+
+Question
+↓
+Gemini Directly
+↓
+Generate Answer
+
+step-15 : Create Hybrid Assistant
+
+Capabilities:
+
+✔ Answer General Questions
+✔ Answer Company-Specific Questions
+✔ Retrieve Information From S3 Documents
+✔ Use RAG For Accurate Enterprise Responses
+
+step-16 : Enable Auto Knowledge Updates
+
+Whenever New Document Is Uploaded:
+
+S3 Upload
+↓
+AWS Lambda Trigger
+↓
+Generate Embeddings
+↓
+Update Vector Database
+↓
+Knowledge Base Updated
+
+step-17 : Deploy Application On AWS EC2
+
+Process:
+
+EC2 Instance
+↓
+Clone GitHub Repository
+↓
+Install Dependencies
+↓
+Run Streamlit Application
+↓
+Expose Application To Users
+
+step-18 : Configure IAM Security
+
+Create IAM Roles For:
+
+- EC2 Access To S3
+- Lambda Access To S3
+- Cognito Permissions
+
+Apply Least Privilege Access
+
+step-19 : Store Secrets Securely
+
+Use:
+
+AWS Secrets Manager
+
+Store:
+- Gemini API Key
+- AWS Credentials
+- Application Secrets
+
+step-20 : Final Enterprise Architecture
+
+Employee
+↓
+AWS Cognito Authentication
+↓
+Streamlit Enterprise Knowledge Assistant
+↓
+Question Classification
+↓
+Company Related ? 
+↓
+Yes ------------------> RAG Retrieval
+↓                         ↓
+No                        ↓
+↓                          ↓
+Gemini Direct        Vector Database
+                           ↓
+                          S3
+                           ↓
+                    Enterprise Documents
+                           ↓
+                         Gemini
+                           ↓
+                     Final Response
+
+Final Features:
+
+✔ Employee Authentication (AWS Cognito)
+✔ Enterprise Data Storage (Amazon S3)
+✔ RAG-based Knowledge Retrieval
+✔ General Question Answering
+✔ Automatic Knowledge Updates
+✔ Secure AWS Deployment
+✔ Enterprise Grade Architecture

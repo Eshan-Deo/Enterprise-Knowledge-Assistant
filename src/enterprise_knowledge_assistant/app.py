@@ -5,19 +5,41 @@ from google import genai
 
 load_dotenv(find_dotenv())
 
+st.set_page_config(
+    page_title="AI Assistant",
+    page_icon="💬",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# 1. Auth gate: block access until logged in
+if not st.user.is_logged_in:
+    st.title("🔐 Sign In Required")
+    st.write("Please sign in to access the Enterprise Knowledge Assistant.")
+    if st.button("Log in", type="primary"):
+        st.login()
+    st.stop()
+
+# 2. Only runs after successful authentication
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-st.set_page_config(page_title="AI Assistant", page_icon="💬", layout="wide", initial_sidebar_state="expanded")
 if "messages" not in st.session_state:
     st.session_state.messages = []
+
 with st.sidebar:
     st.header("Controls")
+    st.caption(f"Signed in as: {st.user.get('email', st.user.get('name', 'User'))}")
+    if st.button("Log out", use_container_width=True):
+        st.logout()
     if st.button("Clear Chat History", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
+
 st.title("🤖 Enterprise Knowledge Assistant")
 st.divider()
-st.write("Welcome to the Enterprise Knowledge Assistant! Ask any question related to our enterprise knowledge base, and the AI will provide you with an answer.")
+st.write(
+    "Welcome to the Enterprise Knowledge Assistant! Ask any question related to our enterprise knowledge base, and the AI will provide you with an answer."
+)
 question = st.chat_input("Ask a question you want to know about our enterprise ...")
 
 if question:
@@ -33,9 +55,6 @@ if question:
             st.write(response.text)
     except Exception as e:
         st.error(f"Error: {e}")
-
-
-
 
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------

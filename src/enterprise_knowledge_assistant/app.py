@@ -6,9 +6,6 @@ from google import genai
 load_dotenv(find_dotenv())
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-if not st.session_state.get("authenticated"):
-    show_cognito_login()  # your login button or redirect
-    st.stop()
 
 st.set_page_config(page_title="AI Assistant", page_icon="💬", layout="wide", initial_sidebar_state="expanded")
 if "messages" not in st.session_state:

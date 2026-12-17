@@ -77,7 +77,8 @@ def set_sidebar_bg(image_path):
     )
 
 # Call the function with your image path (verify .png vs .jpg)
-set_sidebar_bg(r"C:\Users\eshan\OneDrive\Documents\Enterprise Knowledge Assistant\Web_images\background-gradient-lights.jpg")
+img_path = Path(__file__).resolve().parents[2] / "Web_images" / "background-gradient-lights.jpg"
+set_sidebar_bg(img_path)
 
 with st.sidebar:
     st.title("Enterprise Knowledge Assistant")

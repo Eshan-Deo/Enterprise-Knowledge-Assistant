@@ -12,49 +12,23 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# 1. Auth gate: block access until logged in
-if not st.user.is_logged_in:
+auth_configured = "auth" in st.secrets and hasattr(st.user, "is_logged_in")
+is_logged_in = bool(st.user.is_logged_in) if auth_configured else False
+
+if not is_logged_in:
     st.title("🔐 Sign In Required")
-    st.write("Please sign in to access the Enterprise Knowledge Assistant.")
-    if st.button("Log in", type="primary"):
+    st.write("Sign in with AWS Cognito to access the Enterprise Knowledge Assistant.")
+
+    if not auth_configured:
+        st.error(
+            "Streamlit `[auth]` secrets are not active yet. Check your `[auth]` TOML block, "
+            "ensure `Authlib>=1.3.2` is in `requirements.txt`, and reboot the app."
+        )
+        st.stop()
+
+    if st.button("Log in with Cognito", type="primary"):
         st.login()
     st.stop()
-
-# 2. Only runs after successful authentication
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-with st.sidebar:
-    st.header("Controls")
-    st.caption(f"Signed in as: {st.user.get('email', st.user.get('name', 'User'))}")
-    if st.button("Log out", use_container_width=True):
-        st.logout()
-    if st.button("Clear Chat History", use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
-
-st.title("🤖 Enterprise Knowledge Assistant")
-st.divider()
-st.write(
-    "Welcome to the Enterprise Knowledge Assistant! Ask any question related to our enterprise knowledge base, and the AI will provide you with an answer."
-)
-question = st.chat_input("Ask a question you want to know about our enterprise ...")
-
-if question:
-    with st.chat_message("user"):
-        st.write(question)
-
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=question,
-        )
-        with st.chat_message("assistant"):
-            st.write(response.text)
-    except Exception as e:
-        st.error(f"Error: {e}")
 
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------

@@ -244,9 +244,8 @@ with st.container(key="welcome_hero"):
         """
     )
 #IMAGE AND GLOW EFFECT 
-bg_image = base64.b64encode(
-    Path(r"C:\Users\eshan\OneDrive\Documents\Enterprise Knowledge Assistant\Web_images\Screenshot 2026-12-10 002911.png").read_bytes()
-).decode("utf-8")
+bg_image_path = Path(__file__).resolve().parents[2] / "Web_images" / "Screenshot 2026-12-10 002911.png"
+bg_image = base64.b64encode(bg_image_path.read_bytes()).decode("utf-8")
 
 st.markdown(
     f"""

@@ -25,15 +25,14 @@ if question:
         st.write(question)
 
     try:
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=question,
-    )
-    with st.chat_message("assistant"):
-        st.write(response.text)
-except Exception as e:
-    st.error("The AI model is currently busy. Please try again in a few seconds.")
-
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=question,
+        )
+        with st.chat_message("assistant"):
+            st.write(response.text)
+    except Exception as e:
+        st.error(f"Error: {e}")
 
 
 

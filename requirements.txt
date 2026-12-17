@@ -1,4 +1,5 @@
 Streamlit
 python-dotenv
 google-genai
-Authlib>=1.3.2
+streamlit[auth]==1.56.0
+Authlib==1.6.11
